@@ -62,7 +62,7 @@ STORIES = [
     {
         "n": 1, "region": "ASIA", "kicker": "AFGHANISTAN",
         "head": "Blast near school kills 10 pupils in Kunar",
-        "deck": "Ten pupils are killed and 100+ people hurt by a blast "
+        "deck": "Ten pupils are killed and 100+ hurt by a blast "
                 "near a school in Kunar province. The interior ministry "
                 "blames negligence at a nearby explosives store.",
         "line": "Blast near a Kunar school kills 10 pupils, hurts 100+",
@@ -71,17 +71,17 @@ STORIES = [
     {
         "n": 2, "region": "ASIA", "kicker": "GAZA",
         "head": "Strike on Gaza clinic kills two MSF staff",
-        "deck": "Israeli strike hits a Gaza clinic, killing two MSF staff. "
+        "deck": "Israeli strike on a Gaza clinic kills two MSF staff. "
                 "Israel cites a Hamas target; WHO condemns it.",
         "line": "Israeli strike on Gaza clinic kills two MSF staff",
         "source": "BBC", "lat": 31.5, "lon": 34.45, "scene": "clinic",
     },
     {
         "n": 3, "region": "ASIA", "kicker": "RIYADH — SANA'A",
-        "head": "Saudi Arabia and the Houthis trade fire on capitals",
+        "head": "Riyadh, Houthis trade fire on capitals",
         "deck": "Saudi Arabia says it intercepted a cruise missile bound "
-                "for Riyadh, while Houthi media report Saudi air strikes "
-                "on Yemen — a sharp exchange between the two capitals.",
+                "for Riyadh, while Houthis report Saudi strikes on "
+                "Yemen — an exchange between the capitals.",
         "line": "Saudi Arabia and Houthis strike at each other's capitals",
         "source": "CNA / Reuters", "lat": 24.7, "lon": 46.7, "scene": "skyline",
     },
@@ -101,9 +101,9 @@ STORIES = [
     },
     {
         "n": 6, "region": "AMERICAS", "kicker": "FLOODS",
-        "head": "El Niño rains flood cities in Peru and Ecuador",
-        "deck": "El Niño rains flood Peru and Ecuador: 2,000 homes hit in "
-                "Piura; 47,000 affected, 34 dead in Ecuador.",
+        "head": "El Niño floods cities in Peru and Ecuador",
+        "deck": "El Niño floods in Peru and Ecuador: 2,000 homes hit; "
+                "47,000 affected, 34 dead in Ecuador.",
         "line": "El Niño floods hit Peru and Ecuador; 34 dead in Ecuador",
         "source": "Al Jazeera", "lat": -5.2, "lon": -80.6, "scene": "flood",
     },
@@ -124,9 +124,9 @@ STORIES = [
     },
     {
         "n": 9, "region": "EUROPE", "kicker": "UKRAINE WAR",
-        "head": "Ukraine downs Russian jet drone with a laser",
-        "deck": "Brave1 confirms the first laser kill of a Russian jet "
-                "drone, but says the weapon is still experimental.",
+        "head": "Ukraine's laser downs Russian jet drone",
+        "deck": "Brave1 confirms a first laser kill of a Russian jet "
+                "drone; the weapon is still experimental.",
         "line": "Ukraine downs Russian jet drone with a laser, a first",
         "source": "France 24", "lat": 50.45, "lon": 30.5, "scene": "laser",
     },
@@ -199,7 +199,7 @@ STORIES = [
         "n": 19, "region": "ASIA", "kicker": "TAIWAN",
         "head": "Chiang holds Taipei as DPP challenger concedes",
         "deck": "Taipei stays with the KMT as Wayne Chiang fends off a "
-                "fierce DPP challenge; Puma Shen concedes. In Kaohsiung, "
+                "DPP challenge; Shen concedes. In Kaohsiung, "
                 "the DPP holds its southern stronghold.",
         "line": "KMT's Chiang holds Taipei; DPP challenger concedes",
         "source": "SCMP", "lat": 25.03, "lon": 121.56, "scene": "vote",
@@ -270,7 +270,7 @@ STORIES = [
     },
     {
         "n": 29, "region": "TECH", "kicker": "SILICON VALLEY",
-        "head": "OpenAI countersues Apple over trade secrets",
+        "head": "OpenAI sues Apple back over trade secrets",
         "deck": "OpenAI countersues Apple, saying Apple obtained its trade "
                 "secrets through a former employee.",
         "line": "OpenAI countersues Apple, alleging trade-secret theft",
@@ -286,7 +286,7 @@ STORIES = [
     {
         "n": 31, "region": "MONEY", "kicker": "NIGERIA",
         "head": "Dangote pushes refinery IPO that could top $47bn",
-        "deck": "Dangote pushes an IPO of his refinery, valued at about "
+        "deck": "Dangote pushes a refinery IPO worth about "
                 "$47bn — possibly Africa's largest listing ever.",
         "line": "Dangote pushes refinery IPO that could top $47bn",
         "source": "CNBC", "lat": 6.52, "lon": 3.37, "scene": "refinery",
@@ -308,8 +308,8 @@ STORIES = [
     {
         "n": 34, "region": "SPORT", "kicker": "MOTOGP",
         "head": "Bezzecchi smashes lap record for Valencia pole",
-        "deck": "Bezzecchi breaks the lap record for Valencia pole. "
-                "Retiring Marc Márquez misses pole in his farewell race.",
+        "deck": "Bezzecchi breaks Valencia's lap record for pole. "
+                "Marc Márquez misses pole in his farewell.",
         "line": "Bezzecchi breaks lap record for Valencia pole",
         "source": "CNA / Reuters", "lat": 39.47, "lon": -0.38, "scene": "bike",
     },

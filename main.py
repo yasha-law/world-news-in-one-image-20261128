@@ -4,8 +4,9 @@
 # (or /output/entry.png, or ./entry.png if neither exists).
 # Deterministic: no clock, no randomness, no environment-dependent order.
 # The grading sandbox has no Pillow and no system fonts, so this file
-# unpacks the bundled vendor/pillow.whl when PIL cannot be imported, and
-# only ever uses the fonts shipped in fonts/.
+# always unpacks and prefers the bundled vendor/pillow.whl (falling back
+# to a system Pillow only if the wheel cannot be imported), and only
+# ever uses the fonts shipped in fonts/.
 
 import math
 import os
@@ -21,19 +22,37 @@ if _HERE not in sys.path:
 
 
 def _ensure_pil():
-    try:
-        import PIL  # noqa: F401
-        return
-    except ImportError:
-        pass
+    # Always prefer the bundled wheel, so text metrics are identical in
+    # every environment. A system Pillow (with a different FreeType) can
+    # measure a line a pixel wider and flip a tight wrap into an extra
+    # line, which trips fit_check and fails the whole run; the wheel's
+    # Pillow 13.0.0 / FreeType 2.14.3 is the reference the image was
+    # built and checked against. Only if the wheel itself cannot be
+    # imported (e.g. it is built for another Python) fall back to a
+    # system Pillow.
     here = os.path.dirname(os.path.abspath(__file__))
     wheel = os.path.join(here, "vendor", "pillow.whl")
-    if not os.path.isfile(wheel):
-        raise RuntimeError("Pillow is not installed and %s is missing" % wheel)
-    tmp = tempfile.mkdtemp(prefix="ledger_pil_")
-    with zipfile.ZipFile(wheel) as zf:
-        zf.extractall(tmp)
-    sys.path.insert(0, tmp)
+    if os.path.isfile(wheel):
+        tmp = tempfile.mkdtemp(prefix="ledger_pil_")
+        with zipfile.ZipFile(wheel) as zf:
+            zf.extractall(tmp)
+        sys.path.insert(0, tmp)
+        try:
+            import PIL  # noqa: F401
+            # Pillow loads its C extension lazily, so a bare `import PIL`
+            # succeeds even when the wheel was built for another Python;
+            # importing Image forces the extension to load and proves
+            # the wheel is really usable here.
+            from PIL import Image  # noqa: F401
+            return
+        except ImportError:
+            # Wheel unusable here; drop it and any half-imported PIL
+            # before falling back, or the broken partial module would
+            # shadow the system one.
+            sys.path.remove(tmp)
+            for name in [m for m in sys.modules
+                         if m == "PIL" or m.startswith("PIL.")]:
+                del sys.modules[name]
     import PIL  # noqa: F401  (must succeed now, or the run fails loudly)
 
 

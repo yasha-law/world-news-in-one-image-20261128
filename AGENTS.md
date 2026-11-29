@@ -12,7 +12,8 @@ bounty of the same name
   root are the entry. Run `main.py` with Python 3.13.
 - Python + Pillow. The grading sandbox ships no Pillow and no system
   fonts, so the repo carries both: `vendor/pillow.whl` (Pillow 13.0.0,
-  cp313) is unpacked automatically if `import PIL` fails, and every font
+  cp313) is unpacked automatically and always preferred over any
+  system Pillow, and every font
   comes from `fonts/` (DejaVu / Liberation). Nothing is read from the
   network, and nothing outside the repo is needed.
 - It writes one PNG: `$MAKEFUN_OUTPUT_DIR/entry.png` if that directory
